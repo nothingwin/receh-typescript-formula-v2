@@ -54,3 +54,18 @@ parser, including malformed input. Strict types alone say nothing
 about data that arrives at runtime. The champion then survived three
 consecutive rounds undefeated. Full record: JUDGE-SIM.md,
 "typescript-formula mega-loop".
+
+## Revision 2 (2026-12-08 mega-loop 2, after round-1 rank #230/2612)
+
+The BOUNDARY formula (997 chars, submission 01a2548c) was dethroned in
+a 12-round continuation mega-loop (72 fresh challengers, 252 games,
+judged with margins per JUDGE-ANATOMY.md: decisive wins count far more
+than narrow ones). The new champion O1 (993 chars) adds three new
+constraint classes: pinned dependencies (npm ci only), a security floor
+(no eval, secrets from env), and determinism (injected clock, TEST runs
+twice identical) - plus named tool versions, test quotas, a multi-line
+layout, and a STOP rule: a gate that fails twice means stop and report,
+never rewrite tests to pass. Margin-2 wins came only from differences in
+the brief's criterion 2 (new constraint classes); every single
+verification mechanism alone stalled at margin 1. Full record:
+JUDGE-SIM.md, "typescript-formula mega-loop 2".
