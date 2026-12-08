@@ -36,3 +36,8 @@ hostile pass makes the agent attack its own work before anyone else
 does, and the gate demands raw tool output instead of a summary, so a
 senior engineer can hand it to a team and check the result in one
 read.
+
+[![make.fun](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
+![rank](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/nothingwin/receh-typescript-formula-v2/rank.svg)
+![reward](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/nothingwin/receh-typescript-formula-v2/reward.svg)
+[Bounty page](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
