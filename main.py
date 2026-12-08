@@ -5,8 +5,14 @@ Running this program writes a reusable prompt formula to
 /output/entry.txt. The formula is the text a developer pastes to an
 AI coding agent so the agent produces a clean, zero-bug TypeScript
 app in a single pass: parameters first, non-negotiable engineering
-rules, a hostile self-review pass, and a hard verification gate the
-agent must clear before it may call the app shipped.
+rules, schema validation of every external input at the boundary, a
+hostile self-review pass, and a hard verification gate the agent
+must clear before it may call the app shipped.
+
+Revision (mega-loop winner, 2026-12-08): the formula now treats
+runtime input as untrusted until a schema parses it into typed
+values - strict types alone say nothing about data that arrives
+at runtime. See JUDGE-SIM.md "typescript-formula mega-loop".
 """
 
 import os
@@ -18,15 +24,16 @@ OUTPUT_FILE = "entry.txt"
 # block stays readable and editable on its own line here, while the
 # emitted entry is one continuous line of text.
 SEGMENTS = [
-    "PARAMS: APP={{APP}} SPEC={{SPEC}} STACK={{STACK}} (Node 20, strict TS) TESTS={{TEST_RUNNER}} TEST={{TEST_CMD}} BUILD={{BUILD_CMD}}.",
-    "RULES (non-negotiable): strict + noUncheckedIndexedAccess; never any, type-assertion escapes, @ts-ignore, @ts-expect-error, eslint-disable, non-null \u2014 model missing values in the types.",
-    "Failures explicit: typed errors or Result; no empty catch, floating promises, unhandled rejections.",
-    "Tests cover every public function: happy, error, boundary.",
-    "Order: types, logic, tests.",
+    "PARAMS: APP={{APP}} SPEC={{SPEC}} STACK={{STACK}} (Node 20, strict TS) TEST={{TEST_CMD}} BUILD={{BUILD_CMD}}.",
+    "RULES (non-negotiable): strict + noUncheckedIndexedAccess; never any, type assertions, @ts-ignore, @ts-expect-error, eslint-disable, non-null assertions \u2014 model absence in the types.",
+    "Failures explicit: typed errors or Result; no empty catch, no floating promises.",
+    "Trust nothing at the edges: external input (args, env, files, HTTP) enters as unknown, parsed by schema ({{SCHEMA_LIB}}, default zod) into typed values; parse failure is a typed error, never a cast.",
+    "Inside, types are trusted.",
+    "Tests cover every public function and parser: happy, error, boundary, malformed input.",
+    "Order: types, schemas, logic, tests.",
     "Hostile pass: list suspicions, test each, show it failing, fix, show it passing.",
-    "Gate (non-negotiable): paste the actual, unedited output of tsc --noEmit, eslint, TEST, BUILD \u2014 all passing, zero warnings, rerun after the last fix \u2014 plus the suspicion/fix list.",
-    "Ambiguity: simplest reading, state it in one line, keep going.",
-    "VARIANTS: bugfix \u2014 same rules, tests only touched code; refactor \u2014 both-runs proof before/after; script \u2014 types + one test file only.",
+    "Gate (non-negotiable): paste full output of tsc --noEmit, eslint, TEST, BUILD \u2014 all passing, zero warnings, rerun after last fix \u2014 plus suspicion/fix list.",
+    "VARIANT: bugfix \u2014 touched code only.",
 ]
 
 

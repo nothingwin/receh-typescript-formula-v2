@@ -19,13 +19,13 @@ adapt the same rules to bugfixes, refactors and one-off scripts.
 
 ## The formula
 
-PARAMS: APP={{APP}} SPEC={{SPEC}} STACK={{STACK}} (Node 20, strict TS) TESTS={{TEST_RUNNER}} TEST={{TEST_CMD}} BUILD={{BUILD_CMD}}. RULES (non-negotiable): strict + noUncheckedIndexedAccess; never any, type-assertion escapes, @ts-ignore, @ts-expect-error, eslint-disable, non-null — model missing values in the types. Failures explicit: typed errors or Result; no empty catch, floating promises, unhandled rejections. Tests cover every public function: happy, error, boundary. Order: types, logic, tests. Hostile pass: list suspicions, test each, show it failing, fix, show it passing. Gate (non-negotiable): paste the actual, unedited output of tsc --noEmit, eslint, TEST, BUILD — all passing, zero warnings, rerun after the last fix — plus the suspicion/fix list. Ambiguity: simplest reading, state it in one line, keep going. VARIANTS: bugfix — same rules, tests only touched code; refactor — both-runs proof before/after; script — types + one test file only.
+PARAMS: APP={{APP}} SPEC={{SPEC}} STACK={{STACK}} (Node 20, strict TS) TEST={{TEST_CMD}} BUILD={{BUILD_CMD}}. RULES (non-negotiable): strict + noUncheckedIndexedAccess; never any, type assertions, @ts-ignore, @ts-expect-error, eslint-disable, non-null assertions — model absence in the types. Failures explicit: typed errors or Result; no empty catch, no floating promises. Trust nothing at the edges: external input (args, env, files, HTTP) enters as unknown, parsed by schema ({{SCHEMA_LIB}}, default zod) into typed values; parse failure is a typed error, never a cast. Inside, types are trusted. Tests cover every public function and parser: happy, error, boundary, malformed input. Order: types, schemas, logic, tests. Hostile pass: list suspicions, test each, show it failing, fix, show it passing. Gate (non-negotiable): paste full output of tsc --noEmit, eslint, TEST, BUILD — all passing, zero warnings, rerun after last fix — plus suspicion/fix list. VARIANT: bugfix — touched code only.
 
 ## Run
 
     python3 main.py
 
-Writes the formula (962 characters) to /output/entry.txt.
+Writes the formula (997 characters) to /output/entry.txt.
 
 ## Why it works
 
@@ -41,3 +41,16 @@ read.
 ![rank](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/nothingwin/receh-typescript-formula-v2/rank.svg)
 ![reward](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/nothingwin/receh-typescript-formula-v2/reward.svg)
 [Bounty page](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
+
+## Revision (2026-12-08 mega-loop)
+
+The first submitted formula (962 chars) was dethroned in an internal
+judge-simulation mega-loop (24 fresh challengers over 4 rounds, judged
+by the brief's exact criterion order). The winning revision adds a
+constraint class the original lacked: every external input enters as
+unknown and must be parsed by a schema into typed values - a parse
+failure is a typed error, never a cast - and tests must cover every
+parser, including malformed input. Strict types alone say nothing
+about data that arrives at runtime. The champion then survived three
+consecutive rounds undefeated. Full record: JUDGE-SIM.md,
+"typescript-formula mega-loop".
